@@ -150,7 +150,7 @@ Next, merge these gtf files into our final set of genome-based reconstructed tra
 
 Load the 'stringtie.final.GTF' file into IGV. You might relocate the tier within the viewer, set to 'expanded' and change the color to your preference.
 
-<img src="igv-stringtie.png" >
+<img src="images/igv-stringtie.png" >
 
 >How well do the reconstructed transcripts compare to the input reads?   to the reference annotations?
 
