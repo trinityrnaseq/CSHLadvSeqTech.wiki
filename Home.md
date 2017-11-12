@@ -66,6 +66,8 @@ Now build the genome index using these new files along with the genome and annot
            --ss minigenome.gtf.ss \
            -p 2 minigenome.fa minigenome.fa
 
+>Note, it's useful to run 'ls -ltr' to see which new files exist in your working directory.
+
 ###  Align the reads using hisat2, generating bam files
 
 Align the reads for each replicate separate.  Each replicate corresponds to a pair of fastq files.  Align each like so:
@@ -111,4 +113,15 @@ Align the reads for each replicate separate.  Each replicate corresponds to a pa
            -1 data/sB_rep3_1.fastq.gz -2 data/sB_rep3_2.fastq.gz \
            | samtools view -Sb -F 4 \
            | samtools sort  -o sB_rep3.cSorted.hisat2.minigenome.fa.bam
+
+>Note, for many samples and replicates, we would often script out the process instead of running each manually.  Cutting/pasting commands is easy enough here, though.
+
+###  Index each of the bam files for viewing with IGV:
+
+    %  for file in *.bam; do samtools index $file; done
+
+>Load a bam file from each of the sample types into IGV (ie. just rep1 from sA and sB) for viewing.
+
+<img src="images/igv-hisat2.png" >
+
 
