@@ -118,10 +118,41 @@ Align the reads for each replicate separate.  Each replicate corresponds to a pa
 
 ###  Index each of the bam files for viewing with IGV:
 
-    %  for file in *.bam; do samtools index $file; done
+The following command will run 'samtools index' on each of the .bam files:
 
->Load a bam file from each of the sample types into IGV (ie. just rep1 from sA and sB) for viewing.
+    %  for file in *.bam  
+       do 
+       samtools index $file
+       echo indexed $file
+       done
+
+Load a bam file from each of the sample types into IGV (ie. just rep1 from sA and sB) for viewing.
 
 <img src="images/igv-hisat2.png" >
+
+## Reconstruct Transcripts using StringTie
+
+For each of the bam files, we'll reconstruct transcript isoforms.  Later, we'll merge those individual replicate-based transcript sets into a single non-redundant set of final transcripts.
+
+Run StringTie on each of the bam files by running the following command, which will loop through the bam files run StringTie and generate a separate .stringtie.GTF output file containing transcript structures based on each set of aligned reads:
+
+    %  for file in *.bam
+       do 
+       stringtie $file -o $file.stringtie.GTF
+       echo done running stringtie on $file
+       done
+
+>use 'ls -ltr' to see the files just generated.
+
+Next, merge these gtf files into our final set of genome-based reconstructed transcripts:
+
+    %  stringtie --merge -o stringtie.final.GTF  *.stringtie.GTF
+
+Load the 'stringtie.final.GTF' file into IGV. You might relocate the tier within the viewer, set to 'expanded' and change the color to your preference.
+
+<img src="igv-stringtie.png" >
+
+>How well do the reconstructed transcripts compare to the input reads?   to the reference annotations?
+
 
 
