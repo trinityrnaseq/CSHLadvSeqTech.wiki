@@ -198,4 +198,14 @@ Index the bam file for viewing in IGV:
 
 Load the Trinity.gmap.bam file into IGV.  
 
+<img src="images/IGV-wTrinity.png" >
+
+>How do the Trinity-reconstructed transcripts compare to the reference annotation and the genome-guided StringTie reconstructions?  Better/worse/different?
+
+
+# Resources for further investigations
+
+That's all we have for the quick intro into transcript reconstruction from RNA-Seq data.  For more details on Trinity reconstruction or using the Trinity protocol for downstream investigation of transcript expression, structure, function, etc., visit our website at <http://trinityrnaseq.github.io>
+
+
 
