@@ -46,4 +46,69 @@ Load the 'minigenome.fa' into IGV as a new genome, and then load in the annotati
 
 <img src="images/minigenome_IGV.png" >
 
+## Align reads using HISAT2
+
+###  Index the target genome for use with hisat2
+
+Before we can align the reads to the genome using hisat2, we must first prepare (index) the target genome.  This is a multi-step process involving the following steps, all involving tools included in the hisat2 installation:
+
+Extract the splice sites from the genome annotation file:
+
+    %  hisat2_extract_splice_sites.py minigenome.gtf  > minigenome.gtf.ss
+
+Extract the exon records from the genome annotation file:
+
+    %  hisat2_extract_exons.py minigenome.gtf > minigenome.gtf.exons
+
+Now build the genome index using these new files along with the genome and annotation file:
+    
+     % hisat2-build --exon minigenome.gtf.exons \
+           --ss minigenome.gtf.ss \
+           -p 2 minigenome.fa minigenome.fa
+
+###  Align the reads using hisat2, generating bam files
+
+Align the reads for each replicate separate.  Each replicate corresponds to a pair of fastq files.  Align each like so:
+
+####  Sample A, replicate 1
+
+    %  hisat2 --dta -x minigenome.fa -p 2 \
+        -1 data/sA_rep1_1.fastq.gz -2 data/sA_rep1_2.fastq.gz \
+        | samtools view -Sb -F 4 \
+        | samtools sort  -o sA_rep1.cSorted.hisat2.minigenome.fa.bam
+
+####  Sample A, replicate 2
+
+    %  hisat2 --dta -x minigenome.fa -p 2 \
+          -1 data/sA_rep2_1.fastq.gz -2 data/sA_rep2_2.fastq.gz \
+          | samtools view -Sb -F 4 \
+          | samtools sort  -o sA_rep2.cSorted.hisat2.minigenome.fa.bam
+
+####  Sample A, replicate 3
+
+    % hisat2 --dta -x minigenome.fa -p 2 \
+           -1 data/sA_rep3_1.fastq.gz -2 data/sA_rep3_2.fastq.gz \
+           | samtools view -Sb -F 4 \
+           | samtools sort  -o sA_rep3.cSorted.hisat2.minigenome.fa.bam 
+
+####  Sample B, replicate 1
+
+    % hisat2 --dta -x minigenome.fa -p 2 \
+           -1 data/sB_rep1_1.fastq.gz -2 data/sB_rep1_2.fastq.gz \
+           | samtools view -Sb -F 4 \
+           | samtools sort  -o sB_rep1.cSorted.hisat2.minigenome.fa.bam
+
+####  Sample B, replicate 2
+
+    % hisat2 --dta -x minigenome.fa -p 2 \
+           -1 data/sB_rep2_1.fastq.gz -2 data/sB_rep2_2.fastq.gz \
+           | samtools view -Sb -F 4 \
+           | samtools sort  -o sB_rep2.cSorted.hisat2.minigenome.fa.bam
+
+####  Sample B, replicate 3
+
+    % hisat2 --dta -x minigenome.fa -p 2 \
+           -1 data/sB_rep3_1.fastq.gz -2 data/sB_rep3_2.fastq.gz \
+           | samtools view -Sb -F 4 \
+           | samtools sort  -o sB_rep3.cSorted.hisat2.minigenome.fa.bam
 
