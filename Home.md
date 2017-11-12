@@ -46,6 +46,8 @@ Load the 'minigenome.fa' into IGV as a new genome, and then load in the annotati
 
 <img src="images/minigenome_IGV.png" >
 
+# Genome-guided Transcript Reconstruction using Tuxedo2
+
 ## Align reads using HISAT2
 
 ###  Index the target genome for use with hisat2
@@ -154,5 +156,46 @@ Load the 'stringtie.final.GTF' file into IGV. You might relocate the tier within
 
 >How well do the reconstructed transcripts compare to the input reads?   to the reference annotations?
 
+
+# Genome-free de novo transcript reconstruction using Trinity
+
+De novo transcript reconstruction involves assembling transcripts directly from the reads themselves and not requiring any genome sequence.  We will do this using the Trinity software, and then align our reconstructed transcripts to our target genome as a way of investigating just how well it worked.  
+
+## Perform Trinity de novo assembly
+
+Run Trinity using the 'samples.txt' file like so:
+
+    %  $TRINITY_HOME/Trinity --samples_file samples.txt \
+          --seqType fq --CPU 2 --max_memory 1G
+
+This may take a few minutes to run and you can follow its progress in the terminal as it's executing.
+
+Once Trinity is complete, you will find the output file as 'trinity_out_dir/Trinity.fasta'.
+
+>Have a look at this output file. How many transcripts does it contain?
+
+### Transcript-to-Genome Alignment
+
+Align the Trinity-reconstructed transcripts to the genome using GMAP.
+
+#### Indexing the genome using gmap_build:
+
+Run the following to build a gmap index for the genome, required prior to searching:
+
+     % gmap_build -D . -T . -d minigenome.fa.gmap -k 13 minigenome.fa 
+
+#### Align Trinity-reconstructed transcripts using GMAP
+
+Now, align the transcripts to the genome:
+
+    % gmap -D . -d minigenome.fa.gmap trinity_out_dir/Trinity.fasta \
+          -f samse -n 0 -x 50 -t 2 -B 5 \
+          | samtools view -Sb | samtools sort -o Trinity.gmap.bam
+
+Index the bam file for viewing in IGV:
+
+    %  samtools index Trinity.gmap.bam
+
+Load the Trinity.gmap.bam file into IGV.  
 
 
