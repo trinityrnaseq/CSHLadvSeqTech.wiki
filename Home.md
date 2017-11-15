@@ -42,6 +42,10 @@ Copy over the genome and rna-seq data to your current working directory 'transre
 
 ## View the genome and annotations using IGV
 
+Before loading the genome into IGV, you'll need to index the genome fasta file:
+
+    % samtools faidx minigenome.fa
+
 Load the 'minigenome.fa' into IGV as a new genome, and then load in the annotations 'minigenome.gtf'. Setting the annotations to 'squished' will enable you to see all the different reference isoforms for each gene.
 
 <img src="images/minigenome_IGV.png" >
