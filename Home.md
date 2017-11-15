@@ -178,6 +178,12 @@ Once Trinity is complete, you will find the output file as 'trinity_out_dir/Trin
 
 >Have a look at this output file. How many transcripts does it contain?
 
+There's a utility in the Trinity toolkit that will provide you some basic stats:
+
+    % $TRINITY_HOME/util/TrinityStats.pl trinity_out_dir/Trinity.fasta
+
+
+
 ### Transcript-to-Genome Alignment
 
 Align the Trinity-reconstructed transcripts to the genome using GMAP.
