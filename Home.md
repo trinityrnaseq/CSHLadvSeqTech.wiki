@@ -1,4 +1,4 @@
-# CSHL SEQTEC 2017 Transcriptome Assembly
+# CSHL SEQTEC 2018 Transcriptome Assembly
 
 In this workshop, we will be performing both genome-guided and genome-free transcript reconstruction.
 
