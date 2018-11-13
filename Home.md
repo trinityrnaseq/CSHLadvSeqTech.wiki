@@ -167,6 +167,10 @@ De novo transcript reconstruction involves assembling transcripts directly from 
 
 ## Perform Trinity de novo assembly
 
+Set the TRINITY_HOME environmental variable to the path of the Trinity software installation:
+
+    % export TRINITY_HOME=~/trinityrnaseq-Trinity-v2.5.1
+
 Run Trinity using the 'samples.txt' file like so:
 
     %  $TRINITY_HOME/Trinity --samples_file samples.txt \
